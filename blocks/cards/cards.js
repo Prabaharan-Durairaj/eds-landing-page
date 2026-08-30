@@ -7,8 +7,21 @@ export default function decorate(block) {
     const li = document.createElement('li');
     while (row.firstElementChild) li.append(row.firstElementChild);
     [...li.children].forEach((div) => {
-      if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
-      else div.className = 'cards-card-body';
+      if (div.children.length === 1 && div.querySelector('picture')) {
+        div.className = 'cards-card-image';
+      } else {
+        div.className = 'cards-card-body';
+
+        // NEW: split <p>Title<br>Description</p> into title + description
+        const p = div.querySelector('p');
+        if (p && p.innerHTML.includes('<br>')) {
+          const [title, description] = p.innerHTML.split('<br>');
+          p.outerHTML = `
+            <h3 class="cards-card-title">${title}</h3>
+            <p class="cards-card-description">${description || ''}</p>
+          `;
+        }
+      }
     });
     ul.append(li);
   });
