@@ -8,6 +8,7 @@
   margin-bottom: 60px;
   text-align: center;
 }
+
 .cards-container h2{
  text-align: center;
  margin-bottom: 30px;
@@ -36,10 +37,10 @@
 
 
 /* Mobile responsive */
-@media (max-width: 768px) {
-  .cards > ul {
- 
-  grid-template-columns: repeat(auto-fill, minmax(95%, 1fr));
+@media (width <= 768px) {
 
+  .cards > ul {
+  grid-template-columns: repeat(auto-fill, minmax(95%, 1fr));
   }
+  
 }
