@@ -2,7 +2,7 @@
 header .nav-wrapper {
   background-color: var(--background-color);
   width: 100%;
-  z-index: 2;
+  z-index: 99;
   position: fixed;
 }
 
@@ -269,4 +269,49 @@ header nav .nav-sections ul > li > ul > li {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+/* ==== Custom Design Additions ==== */
+
+/* Shadow for header */
+header .nav-wrapper {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Brand logo spacing */
+header .nav-brand {
+  display: flex;
+  align-items: center;
+}
+
+/* Link styling - color, hover underline */
+header nav .nav-sections a:any-link {
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  padding: 4px 0;
+}
+
+header nav .nav-sections a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #365283;
+  transition: width 0.25s ease;
+}
+
+header nav .nav-sections a:hover::after {
+  width: 100%;
+}
+
+header nav .nav-sections a:hover {
+  color: #365283;
+}
+
+/* Hamburger icon color fix (uses currentcolor already, just ensure contrast) */
+header nav .nav-hamburger button {
+  cursor: pointer;
 }
